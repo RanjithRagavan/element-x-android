@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 @Stable
 class MarkupState(
     initialStrokes: List<MarkupStroke> = emptyList(),
+    initialIsDrawing: Boolean = false,
 ) {
     var strokes by mutableStateOf(initialStrokes)
         private set
@@ -28,7 +29,7 @@ class MarkupState(
     var brushWidth: Dp by mutableStateOf(MarkupDefaults.BrushWidth)
 
     /** True while a gesture is in progress, so the screen can hide its chrome. */
-    var isDrawing: Boolean by mutableStateOf(false)
+    var isDrawing: Boolean by mutableStateOf(initialIsDrawing)
         internal set
 
     val canUndo: Boolean get() = strokes.isNotEmpty()
