@@ -7,6 +7,7 @@
 
 package io.element.android.libraries.markup
 
+import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,10 @@ class MarkupState(
     internal fun commit(stroke: MarkupStroke) {
         strokes = strokes + stroke
     }
+
+    /** The canvas is the only real caller; tests need a way in without a gesture. */
+    @VisibleForTesting
+    fun commitForTest(stroke: MarkupStroke) = commit(stroke)
 
     fun undo() {
         strokes = strokes.dropLast(1)
