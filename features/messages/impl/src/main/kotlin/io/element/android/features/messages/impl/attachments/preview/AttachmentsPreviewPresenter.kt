@@ -418,7 +418,12 @@ class AttachmentsPreviewPresenter(
                     preprocessMediaJob = null
                     resetPreparedMedia(sendActionState)
                     coroutineScope.launch {
-                        val size = attachmentImageEditor.normalizedSize(original) ?: return@launch
+                        val size = attachmentImageEditor.normalizedSize(original)
+                        if (size == null) {
+                            // Without the original's size strokes can't be mapped, so markup stays shut.
+                            Timber.w("Markup: could not read the image size, not opening")
+                            return@launch
+                        }
                         originalImageSize = size
                         val edits = attachmentsAndEdits[currentIndex].edits
                         markupState = AttachmentMarkupState(
