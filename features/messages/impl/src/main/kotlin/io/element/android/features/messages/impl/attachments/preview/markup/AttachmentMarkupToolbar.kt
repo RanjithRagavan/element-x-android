@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.dp
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.messages.impl.R
+import io.element.android.features.messages.impl.attachments.preview.MarkupBottomBarHorizontalPadding
+import io.element.android.features.messages.impl.attachments.preview.MediaEditorBottomBarHeight
 import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconButton
 import io.element.android.libraries.designsystem.theme.components.IconToggleButton
@@ -180,8 +182,8 @@ internal fun MarkupBottomBar(
     Row(
         modifier = modifier
             .background(ElementTheme.colors.bgCanvasDefault)
-            // The design's 32dp bottom padding covers the home indicator, which the inset adds.
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+            .height(MediaEditorBottomBarHeight)
+            .padding(horizontal = MarkupBottomBarHorizontalPadding),
         horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {

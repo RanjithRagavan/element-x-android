@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -63,6 +64,8 @@ import coil3.compose.AsyncImagePainter
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.messages.impl.R
+import io.element.android.features.messages.impl.attachments.preview.CropBottomBarHorizontalPadding
+import io.element.android.features.messages.impl.attachments.preview.MediaEditorBottomBarHeight
 import io.element.android.libraries.designsystem.preview.ElementPreviewDark
 import io.element.android.libraries.designsystem.text.toPx
 import io.element.android.libraries.designsystem.theme.components.Icon
@@ -137,8 +140,8 @@ fun AttachmentImageEditorView(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                // The design's 32dp bottom padding covers the home indicator, which the inset adds.
-                .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp),
+                .height(MediaEditorBottomBarHeight)
+                .padding(horizontal = CropBottomBarHorizontalPadding),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
