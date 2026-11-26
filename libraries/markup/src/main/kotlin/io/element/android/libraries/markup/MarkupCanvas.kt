@@ -84,6 +84,9 @@ fun MarkupCanvas(
                 }
             }
     ) {
+        // Until onSizeChanged lands, fit() has no canvas to fit to and returns Identity, which
+        // would paint one frame of the image at 1:1 from the corner.
+        if (canvasSize.isEmpty()) return@Canvas
         drawMarkupScene(
             image = image,
             transform = transform,
@@ -111,6 +114,7 @@ fun MarkupImage(
     val effects = remember(image) { MarkupEffects(image) }
 
     Canvas(modifier = modifier.onSizeChanged { canvasSize = it.toSize() }) {
+        if (canvasSize.isEmpty()) return@Canvas
         drawMarkupScene(
             image = image,
             transform = transform,
