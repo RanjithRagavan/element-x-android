@@ -84,23 +84,70 @@ fun MarkupCanvas(
                 }
             }
     ) {
-        withTransform({
-            translate(transform.offset.x, transform.offset.y)
-            scale(transform.scale, transform.scale, pivot = Offset.Zero)
-        }) {
-            drawImage(image)
-            // Letterbox ink would be dropped by the export bitmap, so stop at the edge.
-            clipRect(
-                left = 0f,
-                top = 0f,
-                right = imageSize.width.toFloat(),
-                bottom = imageSize.height.toFloat(),
-            ) {
-                state.strokes.forEach {
-                    drawStroke(it.pathAt(longestSide), effects.brushFor(it.tool), it.width * longestSide)
-                }
-                liveStroke.draw(this, effects.brushFor(state.tool), brushWidth * longestSide, longestSide)
+        drawMarkupScene(
+            image = image,
+            transform = transform,
+            imageSize = imageSize,
+            longestSide = longestSide,
+            strokes = state.strokes,
+            effects = effects,
+        ) {
+            liveStroke.draw(this, effects.brushFor(state.tool), brushWidth * longestSide, longestSide)
+        }
+    }
+}
+
+/** Read-only counterpart of [MarkupCanvas]: the same scene, without the gesture handling. */
+@Composable
+fun MarkupImage(
+    image: ImageBitmap,
+    strokes: List<MarkupStroke>,
+    modifier: Modifier = Modifier,
+) {
+    val imageSize = remember(image) { IntSize(image.width, image.height) }
+    val longestSide = remember(imageSize) { max(imageSize.width, imageSize.height).toFloat() }
+    var canvasSize by remember { mutableStateOf(Size.Zero) }
+    val transform = remember(canvasSize, imageSize) { ImageTransform.fit(canvasSize, imageSize) }
+    val effects = remember(image) { MarkupEffects(image) }
+
+    Canvas(modifier = modifier.onSizeChanged { canvasSize = it.toSize() }) {
+        drawMarkupScene(
+            image = image,
+            transform = transform,
+            imageSize = imageSize,
+            longestSide = longestSide,
+            strokes = strokes,
+            effects = effects,
+        )
+    }
+}
+
+/** One place where image and strokes meet, so a preview can't drift from the canvas or the export. */
+private fun DrawScope.drawMarkupScene(
+    image: ImageBitmap,
+    transform: ImageTransform,
+    imageSize: IntSize,
+    longestSide: Float,
+    strokes: List<MarkupStroke>,
+    effects: MarkupEffects,
+    drawInProgress: (DrawScope.() -> Unit)? = null,
+) {
+    withTransform({
+        translate(transform.offset.x, transform.offset.y)
+        scale(transform.scale, transform.scale, pivot = Offset.Zero)
+    }) {
+        drawImage(image)
+        // Letterbox ink would be dropped by the export bitmap, so stop at the edge.
+        clipRect(
+            left = 0f,
+            top = 0f,
+            right = imageSize.width.toFloat(),
+            bottom = imageSize.height.toFloat(),
+        ) {
+            strokes.forEach {
+                drawStroke(it.pathAt(longestSide), effects.brushFor(it.tool), it.width * longestSide)
             }
+            drawInProgress?.invoke(this)
         }
     }
 }
