@@ -84,12 +84,11 @@ fun MarkupCanvas(
                 }
             }
     ) {
-        // Until onSizeChanged lands, fit() has no canvas to fit to and returns Identity, which
-        // would paint one frame of the image at 1:1 from the corner.
-        if (canvasSize.isEmpty()) return@Canvas
+        // Fit to the size being drawn at, not to onSizeChanged state: that round-trip costs a
+        // frame, and the frame before it has no transform to draw with.
         drawMarkupScene(
             image = image,
-            transform = transform,
+            transform = ImageTransform.fit(size, imageSize),
             imageSize = imageSize,
             longestSide = longestSide,
             strokes = state.strokes,
@@ -109,15 +108,12 @@ fun MarkupImage(
 ) {
     val imageSize = remember(image) { IntSize(image.width, image.height) }
     val longestSide = remember(imageSize) { max(imageSize.width, imageSize.height).toFloat() }
-    var canvasSize by remember { mutableStateOf(Size.Zero) }
-    val transform = remember(canvasSize, imageSize) { ImageTransform.fit(canvasSize, imageSize) }
     val effects = remember(image) { MarkupEffects(image) }
 
-    Canvas(modifier = modifier.onSizeChanged { canvasSize = it.toSize() }) {
-        if (canvasSize.isEmpty()) return@Canvas
+    Canvas(modifier = modifier) {
         drawMarkupScene(
             image = image,
-            transform = transform,
+            transform = ImageTransform.fit(size, imageSize),
             imageSize = imageSize,
             longestSide = longestSide,
             strokes = strokes,
