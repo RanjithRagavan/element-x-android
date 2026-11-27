@@ -57,7 +57,6 @@ internal fun AttachmentMarkupView(
     val markupState = state.markupState
     var isColorBarVisible by remember { mutableStateOf(initialColorBarVisible) }
     var selectedBrushIndex by remember { mutableIntStateOf(DEFAULT_BRUSH_INDEX) }
-    // Live while the bar is dragged; the presenter is told once per gesture so it survives the screen.
     var colorFraction by remember { mutableFloatStateOf(state.initialColorFraction) }
     val penColor = markupColorAt(colorFraction)
 
@@ -67,8 +66,6 @@ internal fun AttachmentMarkupView(
         markupState.brushWidth = brush.widthDp.dp
     }
 
-    // Same structure as the crop editor, so both screens put their bars in the same place:
-    // the bars own their window insets, the content owns none.
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -89,8 +86,9 @@ internal fun AttachmentMarkupView(
                 onCancelClick = onCancelClick,
                 onDoneClick = onDoneClick,
                 modifier = Modifier
+                    .navigationBarsPadding()
                     .fillMaxWidth()
-                    .navigationBarsPadding(),
+                    .padding(16.dp)
             )
         },
         contentWindowInsets = WindowInsets(0),
@@ -152,12 +150,10 @@ private fun MarkupTopBar(
                     contentDescription = stringResource(R.string.action_undo),
                 )
             }
-            // Default button metrics, so this icon lands exactly where the preview's edit icon
-            // does; the colour disc is drawn inside it rather than by resizing the button.
             IconButton(onClick = onPencilClick) {
                 Box(
                     modifier = Modifier
-                        .size(PencilDiscSize)
+                        .size(36.dp)
                         .clip(CircleShape)
                         .background(if (isBlurSelected) ElementTheme.colors.bgSubtlePrimary else penColor),
                     contentAlignment = Alignment.Center,
@@ -172,5 +168,3 @@ private fun MarkupTopBar(
         },
     )
 }
-
-private val PencilDiscSize = 36.dp

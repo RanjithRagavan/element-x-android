@@ -163,9 +163,6 @@ fun AttachmentsPreviewView(
         }
     }
 
-    // The editors sit on top of the preview rather than replacing it: tearing the preview
-    // down and rebuilding it restarts the pager, the zoomable state and the image load, which
-    // shows as a flash every time an editor opens or closes.
     val isEditing = state.imageEditorState != null || state.markupState != null
     Box(modifier = modifier) {
         Scaffold(
