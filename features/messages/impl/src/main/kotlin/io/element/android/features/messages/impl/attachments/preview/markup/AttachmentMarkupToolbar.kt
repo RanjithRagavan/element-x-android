@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.messages.impl.R
-import io.element.android.features.messages.impl.attachments.preview.MarkupBottomBarHorizontalPadding
 import io.element.android.features.messages.impl.attachments.preview.MediaEditorBottomBarHeight
 import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconButton
@@ -183,7 +182,7 @@ internal fun MarkupBottomBar(
         modifier = modifier
             .background(ElementTheme.colors.bgCanvasDefault)
             .height(MediaEditorBottomBarHeight)
-            .padding(horizontal = MarkupBottomBarHorizontalPadding),
+            .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {

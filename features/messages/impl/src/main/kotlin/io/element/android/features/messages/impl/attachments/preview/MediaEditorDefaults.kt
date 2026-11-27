@@ -9,13 +9,5 @@ package io.element.android.features.messages.impl.attachments.preview
 
 import androidx.compose.ui.unit.dp
 
-/**
- * Shared by the crop and markup screens so their controls land at the same height as each other and
- * as the preview's composer. The design gives all three bottom regions 98dp, of which the last 28dp
- * is the home indicator — that part comes from the navigation bar inset at runtime, leaving this.
- */
-internal val MediaEditorBottomBarHeight = 70.dp
-
-/** The horizontal inset of the controls, which the design sets per screen. */
-internal val MarkupBottomBarHorizontalPadding = 16.dp
-internal val CropBottomBarHorizontalPadding = 24.dp
+/** Shared by the crop and markup screens so their controls sit at the same height. */
+internal val MediaEditorBottomBarHeight = 48.dp

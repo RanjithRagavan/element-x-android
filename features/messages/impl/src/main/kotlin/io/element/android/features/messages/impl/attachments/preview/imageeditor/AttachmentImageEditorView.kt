@@ -64,7 +64,6 @@ import coil3.compose.AsyncImagePainter
 import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.messages.impl.R
-import io.element.android.features.messages.impl.attachments.preview.CropBottomBarHorizontalPadding
 import io.element.android.features.messages.impl.attachments.preview.MediaEditorBottomBarHeight
 import io.element.android.libraries.designsystem.preview.ElementPreviewDark
 import io.element.android.libraries.designsystem.text.toPx
@@ -141,7 +140,7 @@ fun AttachmentImageEditorView(
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .height(MediaEditorBottomBarHeight)
-                .padding(horizontal = CropBottomBarHorizontalPadding),
+                .padding(horizontal = 24.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
