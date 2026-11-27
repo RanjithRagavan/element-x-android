@@ -7,17 +7,16 @@
 
 package io.element.android.features.messages.impl.attachments.preview.markup
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -152,23 +152,25 @@ private fun MarkupTopBar(
                     contentDescription = stringResource(R.string.action_undo),
                 )
             }
-            Spacer(modifier = Modifier.width(8.dp))
-            IconButton(
-                onClick = onPencilClick,
-                modifier = Modifier.size(PencilButtonSize),
-                colors = IconButtonDefaults.iconButtonColors(
-                    // The pencil wears the colour it will draw with, and goes neutral for blur.
-                    containerColor = if (isBlurSelected) ElementTheme.colors.bgSubtlePrimary else penColor,
-                    contentColor = ElementTheme.colors.iconPrimary,
-                ),
-            ) {
-                Icon(
-                    imageVector = CompoundIcons.EditSolid(),
-                    contentDescription = stringResource(R.string.a11y_markup_color),
-                )
+            // Default button metrics, so this icon lands exactly where the preview's edit icon
+            // does; the colour disc is drawn inside it rather than by resizing the button.
+            IconButton(onClick = onPencilClick) {
+                Box(
+                    modifier = Modifier
+                        .size(PencilDiscSize)
+                        .clip(CircleShape)
+                        .background(if (isBlurSelected) ElementTheme.colors.bgSubtlePrimary else penColor),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = CompoundIcons.EditSolid(),
+                        contentDescription = stringResource(R.string.a11y_markup_color),
+                        tint = ElementTheme.colors.iconPrimary,
+                    )
+                }
             }
         },
     )
 }
 
-private val PencilButtonSize = 36.dp
+private val PencilDiscSize = 36.dp

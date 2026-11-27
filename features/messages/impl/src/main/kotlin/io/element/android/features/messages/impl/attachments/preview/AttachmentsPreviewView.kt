@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -207,7 +208,10 @@ fun AttachmentsPreviewView(
                         }
                     }
                 )
-            }
+            },
+            // The content applies the navigation bar inset itself; without this the Scaffold adds
+            // it a second time and the media sits higher here than in the editors.
+            contentWindowInsets = WindowInsets(0),
         ) { paddingValues ->
             AttachmentPreviewContent(
                 modifier = Modifier.padding(paddingValues),
