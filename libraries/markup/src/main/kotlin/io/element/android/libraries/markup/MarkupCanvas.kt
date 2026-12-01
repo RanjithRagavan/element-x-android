@@ -33,6 +33,10 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
 import kotlin.math.max
@@ -42,6 +46,7 @@ import kotlin.math.max
 fun MarkupCanvas(
     image: ImageBitmap,
     state: MarkupState,
+    contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
@@ -58,6 +63,7 @@ fun MarkupCanvas(
 
     Canvas(
         modifier = modifier
+            .imageSemantics(contentDescription)
             .onSizeChanged { canvasSize = it.toSize() }
             .pointerInput(transform, state.tool, brushWidth) {
                 awaitEachGesture {
@@ -104,13 +110,14 @@ fun MarkupCanvas(
 fun MarkupImage(
     image: ImageBitmap,
     strokes: List<MarkupStroke>,
+    contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
     val imageSize = remember(image) { IntSize(image.width, image.height) }
     val longestSide = remember(imageSize) { max(imageSize.width, imageSize.height).toFloat() }
     val effects = remember(image) { MarkupEffects(image) }
 
-    Canvas(modifier = modifier) {
+    Canvas(modifier = modifier.imageSemantics(contentDescription)) {
         drawMarkupScene(
             image = image,
             transform = ImageTransform.fit(size, imageSize),
@@ -121,6 +128,16 @@ fun MarkupImage(
         )
     }
 }
+
+private fun Modifier.imageSemantics(contentDescription: String?): Modifier =
+    if (contentDescription == null) {
+        this
+    } else {
+        semantics {
+            this.contentDescription = contentDescription
+            role = Role.Image
+        }
+    }
 
 /** One place where image and strokes meet, so a preview can't drift from the canvas or the export. */
 private fun DrawScope.drawMarkupScene(
