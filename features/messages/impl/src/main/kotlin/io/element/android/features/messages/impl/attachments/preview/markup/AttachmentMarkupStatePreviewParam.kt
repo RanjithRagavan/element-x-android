@@ -44,17 +44,21 @@ open class AttachmentMarkupStatePreviewParam : PreviewParameterProvider<Attachme
         anAttachmentMarkupState(),
         anAttachmentMarkupState(strokes = previewStrokes(blur = false)),
         anAttachmentMarkupState(strokes = previewStrokes(blur = true)),
-        anAttachmentMarkupState(strokes = previewStrokes(blur = false)),
+        // Reopened on strokes from an earlier visit and nothing new drawn, so `✓` renders disabled.
+        anAttachmentMarkupState(strokes = RestoredStrokes, initialStrokes = RestoredStrokes),
     )
 }
 
+private val RestoredStrokes = previewStrokes(blur = false)
+
 fun anAttachmentMarkupState(
     strokes: List<MarkupStroke> = emptyList(),
+    /** Empty by default, so previews show a session that has drawn something and `✓` is enabled. */
+    initialStrokes: List<MarkupStroke> = emptyList(),
 ) = AttachmentMarkupState(
     image = previewMarkupImage(),
     markupState = MarkupState(initialStrokes = strokes),
-    // Previews show a session that has drawn something, so `✓` renders enabled.
-    initialStrokes = emptyList(),
+    initialStrokes = initialStrokes,
     initialColorFraction = 1f,
 )
 
